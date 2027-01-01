@@ -75,15 +75,15 @@ SELECT
     e.readmitted_30d_flag
 
 FROM ENCOUNTERS e
-INNER JOIN PATIENTS p 
+LEFT JOIN PATIENTS p 
     ON e.patient_nbr = p.patient_nbr
-INNER JOIN ADMISSION_TYPES atype 
+LEFT JOIN ADMISSION_TYPES atype 
     ON e.admission_type_id = atype.admission_type_id
-INNER JOIN DISCHARGE_DISPOSITIONS dd 
+LEFT JOIN DISCHARGE_DISPOSITIONS dd 
     ON e.discharge_disposition_id = dd.discharge_disposition_id
-INNER JOIN ADMISSION_SOURCES asrc 
+LEFT JOIN ADMISSION_SOURCES asrc 
     ON e.admission_source_id = asrc.admission_source_id
-INNER JOIN ENCOUNTER_MEDS_LABS eml 
+LEFT JOIN ENCOUNTER_MEDS_LABS eml 
     ON e.encounter_id = eml.encounter_id
 LEFT JOIN ENCOUNTER_DIAGNOSES ed 
     ON e.encounter_id = ed.encounter_id 
