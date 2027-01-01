@@ -1,6 +1,6 @@
 # Architecture Decision Record (ADR)
 
-This document outlines the database normalization and clinical reasoning behind the 7-table relational schema used in this project.
+This document outlines the database normalization and clinical reasoning behind the 7-table relational schema used in this project. **Note on Data Granularity:** Each row in `encounters` represents a single complete hospital stay (visit-level grain), rather than unit-to-unit transfers or exact timestamped lab draws.
 
 | Design Choice | Database Rationale | Clinical Rationale |
 | :--- | :--- | :--- |
